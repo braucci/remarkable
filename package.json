@@ -1,0 +1,23 @@
+{
+  "name": "readit-remarkable",
+  "version": "1.1.0",
+  "description": "Estensione Chrome che invia i PDF trovati nel browser alla cartella ReadIT del reMarkable",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs >/dev/null && node test/load.mjs && node test/send.mjs && node test/safari.mjs"
+  },
+  "keywords": [],
+  "author": "B. Raucci (https://www.raucci.net)",
+  "license": "MIT",
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "rmapi-js": "^11.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "homepage": "https://www.raucci.net",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/braucci/readit-remarkable.git"
+  }
+}

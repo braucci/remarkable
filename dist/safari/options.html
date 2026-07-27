@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>ReadIT — impostazioni</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+
+  <header>
+    <h1 class="wordmark">ReadIT</h1>
+    <span class="status" id="status">verifica…</span>
+  </header>
+
+  <main>
+    <section id="pairing">
+      <h2>Abbinamento</h2>
+      <ol>
+        <li>Apri <a href="https://my.remarkable.com/device/browser/connect" target="_blank" rel="noopener">my.remarkable.com/device/browser/connect</a> e accedi con il tuo account.</li>
+        <li>Copia il codice di 8 caratteri che compare a schermo. Vale una volta sola e scade in pochi minuti.</li>
+        <li>Incollalo qui sotto.</li>
+      </ol>
+      <div class="field">
+        <input type="text" id="code" maxlength="8" autocomplete="off" spellcheck="false" placeholder="abcdefgh">
+        <button class="primary" id="pair">Abbina</button>
+      </div>
+      <p class="message" id="pairMsg"></p>
+    </section>
+
+    <section id="paired" hidden>
+      <h2>Dispositivo</h2>
+      <p>Questo browser è collegato al tuo account reMarkable. Il collegamento non scade: resta valido finché non lo rimuovi da qui o dalle impostazioni del tuo account.</p>
+      <div class="field">
+        <button class="ghost" id="unpair">Rimuovi collegamento</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Destinazione</h2>
+      <p>I documenti arrivano in questa cartella, creata al primo invio se non esiste.</p>
+      <div class="field">
+        <input type="text" id="folder" placeholder="ReadIT" style="letter-spacing: normal; font-family: var(--serif); font-size: 15px;">
+        <button class="primary" id="saveFolder">Salva</button>
+      </div>
+      <p class="message" id="folderMsg"></p>
+    </section>
+
+    <section>
+      <h2>Ultimi invii</h2>
+      <ul class="history" id="history"></ul>
+    </section>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

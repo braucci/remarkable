@@ -1,0 +1,260 @@
+/* ReadIT — linguaggio visivo "carta elettronica":
+   quattro livelli di grigio come un pannello e-ink, un solo colore (il giallo
+   dell'evidenziatore) usato con parsimonia, e il lampo di inversione tipico
+   del refresh dello schermo come unica animazione. */
+
+:root {
+  --paper: #ffffff;
+  --wash: #efeeea;
+  --rule: #d8d6cf;
+  --graphite: #55555a;
+  --ink: #121214;
+  --mark: #f2c300;
+  --ok: #1f7a4d;
+  --err: #b03030;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- intestazione --------------------------------------------------- */
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  position: relative;
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* Il tratto di evidenziatore: obliquo, spesso, leggermente fuori registro,
+   come una sottolineatura fatta a mano sul tablet. */
+.wordmark::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -3px;
+  bottom: 1px;
+  height: 6px;
+  background: var(--mark);
+  opacity: 0.55;
+  transform: rotate(-0.8deg);
+  z-index: -1;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+.status.on { color: var(--ok); }
+.status.off { color: var(--err); }
+
+/* --- sezioni -------------------------------------------------------- */
+
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding: 14px 16px 6px;
+}
+
+.rows { list-style: none; margin: 0; padding: 0; }
+
+.row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.row:first-child { border-top: 0; }
+.row:hover, .row:focus-visible { background: var(--wash); outline: none; }
+.row:focus-visible { box-shadow: inset 3px 0 0 var(--mark); }
+.row[disabled] { cursor: default; opacity: 0.5; }
+
+.row .name {
+  font-family: var(--serif);
+  font-size: 14px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row .meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--graphite);
+  letter-spacing: 0.03em;
+}
+
+.empty {
+  padding: 4px 16px 16px;
+  color: var(--graphite);
+  font-size: 12px;
+}
+
+/* --- piede ---------------------------------------------------------- */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--rule);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+a, .linklike {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mark);
+  background: none;
+  border-width: 0 0 1px 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+a:hover, .linklike:hover { background: var(--mark); }
+
+/* --- lampo e-ink ---------------------------------------------------- */
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.fire { animation: refresh 220ms steps(1, end); }
+
+@keyframes refresh {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash.fire { animation: none; }
+}
+
+/* --- pagina opzioni ------------------------------------------------- */
+
+main { padding: 18px 22px 28px; max-width: 620px; }
+
+h2 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin: 26px 0 8px;
+  font-weight: 500;
+}
+
+p { margin: 8px 0; max-width: 56ch; }
+
+ol { padding-left: 18px; max-width: 56ch; }
+li { margin: 6px 0; }
+
+input[type="text"] {
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  padding: 9px 11px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  width: 220px;
+}
+input[type="text"]:focus { outline: 2px solid var(--mark); outline-offset: 1px; }
+
+button.primary {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+button.primary:hover { background: var(--graphite); border-color: var(--graphite); }
+button.primary[disabled] { opacity: 0.4; cursor: default; }
+
+button.ghost {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+button.ghost:hover { background: var(--wash); }
+
+.field { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.message {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-top: 10px;
+  min-height: 16px;
+}
+.message.ok { color: var(--ok); }
+.message.err { color: var(--err); }
+
+.history { list-style: none; padding: 0; margin: 8px 0 0; }
+.history li {
+  border-top: 1px solid var(--rule);
+  padding: 7px 0;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.history .tick { font-family: var(--mono); font-size: 11px; }
+.history .tick.ok { color: var(--ok); }
+.history .tick.err { color: var(--err); }
+.history .who { font-family: var(--serif); font-size: 14px; }
